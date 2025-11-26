@@ -1,0 +1,180 @@
+/* RESET BÁSICO Y VARIABLES DE COLOR */
+:root {
+    --color-primary: #0077b6; /* Un azul claro y fresco */
+    --color-secondary: #00b4d8; /* Un turquesa vibrante */
+    --color-light: #f8f9fa; /* Blanco roto para fondo ligero */
+    --color-dark: #212529; /* Gris oscuro para texto */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: var(--color-light); /* Fondo claro */
+    color: var(--color-dark);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    overflow: hidden;
+}
+
+/* 1. CABECERA Y NAVEGACIÓN */
+.header {
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    color: var(--color-primary);
+    font-size: 1.8rem;
+}
+
+.nav a {
+    color: var(--color-dark);
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.nav a:hover {
+    color: var(--color-secondary);
+}
+
+/* 2. SECCIÓN HERO */
+.hero {
+    background: url('images/hero-taipei.jpg') no-repeat center center/cover;
+    height: 60vh; /* Altura de la sección principal */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white; /* Texto blanco sobre la imagen */
+    position: relative;
+    padding: 20px;
+}
+
+.hero::before { /* Sombra sutil para mejorar la legibilidad del texto */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3); 
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+}
+
+.hero-content h2 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--color-secondary);
+    color: white;
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background: var(--color-primary);
+}
+
+/* 3. SECCIÓN DESTACADOS (TARJETAS) */
+.featured {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.featured h3 {
+    font-size: 2rem;
+    color: var(--color-primary);
+    margin-bottom: 30px;
+}
+
+.cards-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap; /* Para que se adapten en móviles */
+}
+
+.card {
+    flex: 1;
+    min-width: 300px;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: left;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 200px; /* Altura fija para miniaturas */
+    object-fit: cover;
+}
+
+.card h4 {
+    color: var(--color-dark);
+    margin: 15px 15px 5px;
+    font-size: 1.4rem;
+}
+
+.card p {
+    color: #6c757d;
+    margin: 0 15px 15px;
+}
+
+/* 4. PIE DE PÁGINA */
+.footer {
+    background: var(--color-dark);
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 30px;
+}
+
+.footer a {
+    color: var(--color-secondary);
+    text-decoration: none;
+}
